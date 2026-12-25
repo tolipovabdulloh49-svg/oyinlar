@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>O'yinlar</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body{margin:0;background:#1b1f3a;color:#fff;font-family:sans-serif;text-align:center;touch-action:none}
+button{font-size:20px;padding:14px;margin:8px;width:80%;border:0;border-radius:12px;background:#4f6cff;color:#fff}
+canvas{background:#0d1030;border-radius:8px;max-width:100%}
+#g{display:none}
+</style></head><body>
+<div id="m"><h2>🎮 Mini o'yinlar</h2>
+<button onclick="go(0)">🏃 Sakrash</button>
+<button onclick="go(1)">🐍 Ilon</button>
+<button onclick="go(2)">🔨 Kurtak ovi</button>
+<button onclick="go(3)">⭐ Yulduz tutish</button></div>
+<div id="g"><div id="s" style="font-size:20px;margin:8px">Ball: 0</div>
+<canvas id="c" width="320" height="400"></canvas><br>
+<button onclick="sendScore()">💎 Ballni olmosga almashtirish</button>
+<button onclick="back()" style="width:50%">⬅ Orqaga</button></div>
+<script>
+var T=window.Telegram&&Telegram.WebApp;if(T){T.ready();T.expand();}
+var c=document.getElementById('c'),x=c.getContext('2d'),W=320,H=400;
+var cur=-1,sc=0,over=false,tm=null,G={};
+function R(n){return Math.floor(Math.random()*n);}
+function go(i){cur=i;document.getElementById('m').style.display='none';document.getElementById('g').style.display='block';start();}
+function back(){clearInterval(tm);cur=-1;document.getElementById('g').style.display='none';document.getElementById('m').style.display='block';}
+function start(){sc=0;over=false;G={};inits[cur]();clearInterval(tm);tm=setInterval(loop,30);}
+function sendScore(){
+ if(T&&T.sendData&&sc>0){T.sendData(JSON.stringify({g:cur,s:sc}));}
+ else{alert('Avval o\'ynang yoki Telegram ichida oching!');}
+}
+function loop(){
+ x.clearRect(0,0,W,H);if(!over)ups[cur]();draws[cur]();
+ document.getElementById('s').innerText='Ball: '+sc;
+ if(over){x.fillStyle='rgba(0,0,0,.65)';x.fillRect(0,0,W,H);x.fillStyle='#fff';x.textAlign='center';
+  x.font='26px sans-serif';x.fillText('Tugadi! Ball: '+sc,W/2,H/2);
+  x.font='16px sans-serif';x.fillText('Qayta boshlash uchun bosing',W/2,H/2+30);}
+}
+function pos(e){var r=c.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return[(t.clientX-r.left)*W/r.width,(t.clientY-r.top)*H/r.height];}
+function down(e){e.preventDefault();if(over){start();return;}var p=pos(e);G.dx=p[0];G.dy=p[1];if(taps[cur])taps[cur](p[0],p[1]);}
+function mv(e){e.preventDefault();var p=pos(e);if(moves[cur])moves[cur](p[0],p[1]);}
+c.addEventListener('touchstart',down);c.addEventListener('touchmove',mv);
+c.addEventListener('mousedown',down);c.addEventListener('mousemove',mv);
+
+var inits=[],ups=[],draws=[],taps=[],moves=[];
+
+inits[0]=function(){G.y=340;G.v=0;G.o=[];G.t=0;};
+ups[0]=function(){
+ G.v+=1.2;G.y+=G.v;if(G.y>340){G.y=340;G.v=0;}
+ G.t++;if(G.t%60==0)G.o.push({x:W,w:20+R(20),h:30+R(25),d:0});
+ G.o.forEach(function(o){
+  o.x-=5+sc/20;
+  if(!o.d&&o.x+o.w<40){o.d=1;sc++;}
+  if(40<o.x+o.w&&70>o.x&&G.y+30>370-o.h)over=true;
+ });
+ G.o=G.o.filter(function(o){return o.x+o.w>-10;});
+};
+draws[0]=function(){
+ x.fillStyle='#2e335e';x.fillRect(0,370,W,30);
+ x.fillStyle='#ffcc00';x.fillRect(40,G.y,30,30);
+ x.fillStyle='#ff4f6c';G.o.forEach(function(o){x.fillRect(o.x,370-o.h,o.w,o.h);});
+};
+taps[0]=function(){if(G.y>=340)G.v=-16;};
+
+function food(){return{x:R(16),y:R(20)};}
+inits[1]=function(){G.s=[{x:8,y:10}];G.d={x:1,y:0};G.f=food();G.t=0;};
+ups[1]=function(){
+ G.t++;if(G.t%6)return;
+ var h={x:G.s[0].x+G.d.x,y:G.s[0].y+G.d.y};
+ if(h.x<0||h.y<0||h.x>=16||h.y>=20){over=true;return;}
+ for(var i=0;i<G.s.length;i++)if(G.s[i].x==h.x&&G.s[i].y==h.y){over=true;return;}
+ G.s.unshift(h);
+ if(h.x==G.f.x&&h.y==G.f.y){sc++;G.f=food();}else G.s.pop();
+};
+draws[1]=function(){
+ x.fillStyle='#ff4f6c';x.fillRect(G.f.x*20+2,G.f.y*20+2,16,16);
+ x.fillStyle='#4cd964';G.s.forEach(function(p){x.fillRect(p.x*20+1,p.y*20+1,18,18);});
+};
+moves[1]=function(px,py){
+ var a=px-G.dx,b=py-G.dy;
+ if(Math.abs(a)>15||Math.abs(b)>15){
+  if(Math.abs(a)>Math.abs(b)){if(G.d.x==0)G.d={x:a>0?1:-1,y:0};}
+  else{if(G.d.y==0)G.d={x:0,y:b>0?1:-1};}
+  G.dx=px;G.dy=py;
+ }
+};
+
+inits[2]=function(){G.m=-1;G.t=0;G.left=1000;};
+ups[2]=function(){
+ G.left--;if(G.left<=0){over=true;return;}
+ G.t++;if(G.t>=25){G.t=0;G.m=R(9);}
+};
+draws[2]=function(){
+ x.fillStyle='#fff';x.font='18px sans-serif';x.textAlign='center';
+ x.fillText('Vaqt: '+Math.ceil(G.left/33)+' s',W/2,40);
+ for(var i=0;i<9;i++){
+  var cx=16+(i%3)*96,cy=80+Math.floor(i/3)*96;
+  x.fillStyle='#2e335e';x.fillRect(cx+4,cy+4,88,88);
+  if(i==G.m){x.font='48px sans-serif';x.fillText('🐹',cx+48,cy+62);}
+ }
+};
+taps[2]=function(px,py){
+ var col=Math.floor((px-16)/96),row=Math.floor((py-80)/96);
+ if(col<0||col>2||row<0||row>2)return;
+ if(col+row*3==G.m){sc++;G.m=-1;G.t=0;}
+};
+
+inits[3]=function(){G.b=130;G.st=[];G.t=0;G.l=3;};
+ups[3]=function(){
+ G.t++;if(G.t%30==0)G.st.push({x:10+R(W-40),y:0,b:Math.random()<0.2});
+ G.st.forEach(function(s){
+  s.y+=3+sc/15;
+  if(s.y>H-50&&s.y<H-10&&Math.abs(s.x-(G.b+30))<40){
+   if(s.b)G.l--;else sc++;s.dead=1;
+  }else if(s.y>H){if(!s.b)G.l--;s.dead=1;}
+ });
+ G.st=G.st.filter(function(s){return !s.dead;});
+ if(G.l<=0)over=true;
+};
+draws[3]=function(){
+ x.textAlign='center';x.font='24px sans-serif';
+ G.st.forEach(function(s){x.fillText(s.b?'💣':'⭐',s.x,s.y);});
+ x.fillStyle='#4f6cff';x.fillRect(G.b,H-30,60,16);
+ x.fillStyle='#fff';x.font='18px sans-serif';x.fillText('❤ '+G.l,40,26);
+};
+moves[3]=function(px){G.b=Math.max(0,Math.min(W-60,px-30));};
+taps[3]=function(px){G.b=Math.max(0,Math.min(W-60,px-30));};
+</script></body></html>
