@@ -1,78 +1,141 @@
 <!DOCTYPE html>
-<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Oyinlar 2027</title>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Yangi yil o'yinlari 2027</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-body{margin:0;font-family:sans-serif;background:#10142a;color:#fff;text-align:center}
-h1{margin:12px}
-button{font-size:18px;padding:10px 14px;margin:4px;border:0;border-radius:10px;background:#4a6cf7;color:#fff}
-#menu{display:flex;flex-wrap:wrap;justify-content:center}
-#box{padding:10px}
-.g{display:grid;gap:6px;justify-content:center}
-.c{width:70px;height:70px;font-size:30px;background:#232a52;color:#fff;border:0;border-radius:10px;padding:0;margin:0}
-canvas{background:#000;border-radius:10px;max-width:100%}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;color:#fff;font-family:system-ui,-apple-system,Roboto,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;background:radial-gradient(circle at 50% -10%,#1d2f7a 0,#0a1030 55%,#060919 100%)}
+button{font-family:inherit;color:#fff;cursor:pointer}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+#app{position:relative;z-index:2;height:100%;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:8px;padding:10px 12px}
+.pill{background:linear-gradient(135deg,#ffd86b,#ff9f1c);color:#2b1a00;font-weight:800;border-radius:20px;padding:8px 14px;font-size:17px;white-space:nowrap}
+.lv{flex:1;font-size:12px;opacity:.95}
+.bar{height:7px;background:rgba(255,255,255,.15);border-radius:5px;margin-top:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6ee7ff,#a78bfa);transition:width .5s}
+.ic{border:0;background:rgba(255,255,255,.1);border-radius:12px;width:38px;height:38px;font-size:18px}
+main{flex:1;overflow-y:auto;padding:0 12px 12px}
+.view{display:none}.view.on{display:block}
+nav{display:flex;background:rgba(6,9,25,.92);border-top:1px solid rgba(255,255,255,.1)}
+nav button{flex:1;border:0;background:none;padding:9px 0 11px;font-size:10px;opacity:.6}
+nav button b{display:block;font-size:20px;font-weight:400}
+nav button.on{opacity:1;color:#ffd86b}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px;margin:10px 0;backdrop-filter:blur(6px)}
+.hero{text-align:center;background:linear-gradient(135deg,rgba(255,216,107,.18),rgba(167,139,250,.18))}
+.hl{font-size:13px;opacity:.85}
+#cd{font-size:26px;font-weight:800;margin:6px 0;letter-spacing:1px}
+.chip{display:inline-block;background:#ff4d6d;border-radius:12px;padding:4px 10px;font-size:12px;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gc{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);border-radius:16px;padding:12px 8px;text-align:center;display:flex;flex-direction:column;gap:3px;align-items:center}
+.gc .gi{font-size:34px}.gc small{opacity:.65;font-size:11px;min-height:26px}.gc em{font-style:normal;font-size:11px;color:#ffd86b}
+.btn{border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:700;background:linear-gradient(135deg,#7c5cff,#4f8cff);width:100%}
+.btn.gold{background:linear-gradient(135deg,#ffd86b,#ff9f1c);color:#2b1a00}
+.btn:disabled{opacity:.45}
+h3{margin:0 0 6px;font-size:16px}
+p{margin:4px 0;font-size:13px;opacity:.85}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px}
+.row:last-child{border:0}
+#wheelw{position:relative;width:230px;height:230px;margin:10px auto}
+#wheel{width:230px;height:230px;border-radius:50%;position:relative;border:4px solid #ffd86b;background:conic-gradient(#e63946 0 45deg,#2a9d8f 45deg 90deg,#f4a261 90deg 135deg,#4361ee 135deg 180deg,#e63946 180deg 225deg,#2a9d8f 225deg 270deg,#f4a261 270deg 315deg,#4361ee 315deg 360deg)}
+#wheel span{position:absolute;left:50%;top:50%;width:40px;margin-left:-20px;margin-top:-10px;text-align:center;font-weight:800;font-size:14px;text-shadow:0 1px 3px #000}
+#ptr{position:absolute;left:50%;top:-12px;margin-left:-11px;font-size:26px;z-index:3;color:#ffd86b}
+#game{position:fixed;inset:0;z-index:10;background:radial-gradient(circle at 50% -10%,#1d2f7a 0,#0a1030 60%,#060919 100%);display:none;flex-direction:column}
+.gbar{display:flex;align-items:center;gap:10px;padding:10px 12px}
+#gt{flex:1;font-weight:700}
+#gs{background:#ffd86b;color:#2b1a00;font-weight:800;border-radius:12px;padding:6px 14px;min-width:54px;text-align:center}
+#gx{border:0;background:rgba(255,255,255,.12);border-radius:12px;width:38px;height:38px;font-size:18px}
+#stage{flex:1;padding:6px 12px 14px;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cv{width:100%;max-width:340px;background:#0c1538;border-radius:16px;touch-action:none;border:1px solid rgba(255,255,255,.12)}
+.hud{font-size:15px;opacity:.9;text-align:center;min-height:20px}
+.grid{display:grid;gap:8px;width:100%;max-width:340px}
+.g1{grid-template-columns:1fr}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.cell{aspect-ratio:1;font-size:32px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#1d2a5e;padding:0}
+.cell.sm{font-size:20px}.cell.done{opacity:.25}
+.opt{padding:15px;font-size:20px;border-radius:14px;border:1px solid rgba(255,255,255,.15);background:#1d2a5e;font-weight:700}
+.q{font-size:34px;font-weight:800;text-align:center;padding:14px 0}
+.emo{font-size:52px;text-align:center;padding:10px}
+.pad{aspect-ratio:1.3;border:0;border-radius:18px;transition:opacity .1s}
+.big{width:100%;max-width:340px;min-height:240px;border:0;border-radius:22px;font-size:26px;font-weight:800;background:#1d2a5e}
+.inp{width:100%;max-width:340px;font-size:26px;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:#10183f;color:#fff;text-align:center}
+#modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:20px}
+#mb{background:#141c4a;border:1px solid rgba(255,216,107,.5);border-radius:22px;padding:20px;width:100%;max-width:340px;text-align:center}
+#mb .tot{font-size:38px;font-weight:900;color:#ffd86b;margin:8px 0}
+#mb .ln{font-size:14px;opacity:.85;margin:3px 0}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#ffd86b;color:#2b1a00;font-weight:700;padding:10px 16px;border-radius:14px;z-index:30;display:none;max-width:90%;text-align:center;font-size:14px}
+.sel{width:100%;padding:12px;border-radius:12px;background:#10183f;color:#fff;border:1px solid rgba(255,255,255,.2);font-size:16px}
+.tot2{font-size:20px;font-weight:800;color:#ffd86b;text-align:center;margin-top:10px}
+nav{overflow-x:auto}
+nav button{flex:1 0 56px!important}
+.seqg{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:4px 0 10px}
+.sb{height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:#16205a;padding:0}
+.sb.on{background:var(--c)}.sb.cur{outline:2px solid #6ee7ff}
+.sl{font-size:12px;opacity:.8;margin-top:6px}
+input[type=range]{accent-color:#ffd86b}
 </style></head><body>
-<h1>Oyinlar 2027</h1><div id="menu"></div><div id="box"></div>
+<canvas id="snow"></canvas>
+<div id="app">
+<header>
+<div class="pill" id="dia">💎 0</div>
+<div class="lv"><div id="lvt">Daraja 1</div><div class="bar"><i id="xpb"></i></div></div>
+<button class="ic" id="bf">🖼️</button><button class="ic" id="bs">🔊</button><button class="ic" id="bv">🗣️</button>
+</header>
+<main>
+<section id="v0" class="view on">
+<div class="card hero"><div class="hl">🎆 2027 yilgacha qoldi</div><div id="cd">--</div><div class="chip" id="evt"></div></div>
+<div id="quick"></div>
+<div class="grid2" id="games"></div>
+</section>
+<section id="v1" class="view">
+<div class="card" id="giftbox"></div>
+<div class="card"><h3>🎡 Omad g'ildiragi</h3><p>Har kuni bir marta aylantiring.</p>
+<div id="wheelw"><div id="ptr">▼</div><div id="wheel"></div></div>
+<button class="btn gold" id="spinbtn" onclick="NY.spin()">Aylantirish</button></div>
+<div class="card" id="nybox"></div>
+</section>
+<section id="v2" class="view"><div id="misbox"></div></section>
+<section id="v3" class="view"><div id="rankbox"></div></section>
+<section id="v4" class="view"><div id="kinobox"></div></section>
+<section id="v5" class="view"><div id="toolbox"></div></section>
+<section id="v6" class="view"><div id="musbox"></div></section>
+</main>
+<nav>
+<button class="on" onclick="NY.tab(0)"><b>🎮</b>O'yinlar</button>
+<button onclick="NY.tab(1)"><b>🎁</b>Sovg'alar</button>
+<button onclick="NY.tab(2)"><b>📋</b>Topshiriq</button>
+<button onclick="NY.tab(3)"><b>🏆</b>Reyting</button>
+<button onclick="NY.tab(4)"><b>🎬</b>Kino</button>
+<button onclick="NY.tab(5)"><b>🧰</b>Foydali</button>
+<button onclick="NY.tab(6)"><b>🎵</b>Musiqa</button>
+</nav>
+</div>
+<div id="game"><div class="gbar"><button id="gx" onclick="NY.quit()">✕</button><div id="gt"></div><div id="gs">0</div></div><div id="stage"></div></div>
+<div id="modal"><div id="mb"></div></div>
+<div id="toast"></div>
 <script>
-const box=document.getElementById('box');
-function G(h){box.innerHTML=h}
-const games={
-'Krestik-nolik':function(){
- let b=Array(9).fill(''),t='X',over=false;
- G(`<p id="m">Navbat: X</p><div class="g" id="gr" style="grid-template-columns:repeat(3,70px)"></div><button onclick="games['Krestik-nolik']()">Qayta</button>`);
- const gr=document.getElementById('gr'),m=document.getElementById('m');
- b.forEach((_,i)=>{const e=document.createElement('button');e.className='c';e.onclick=()=>{
-  if(b[i]||over)return;b[i]=t;e.textContent=t;
-  const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-  if(L.some(l=>l.every(k=>b[k]==t))){m.textContent=t+' yutdi!';over=true}
-  else if(b.every(x=>x)){m.textContent='Durang';over=true}
-  else{t=t=='X'?'O':'X';m.textContent='Navbat: '+t}};gr.appendChild(e)});
-},
-'Xotira':function(){
- const em=['🐶','🐱','🐸','🦁','🐼','🐵','🐰','🦊'];
- let a=[...em,...em].sort(()=>Math.random()-.5),open=[],done=0,lock=false;
- G(`<p id="m">Juftlarni toping</p><div class="g" id="gr" style="grid-template-columns:repeat(4,70px)"></div>`);
- const gr=document.getElementById('gr'),m=document.getElementById('m');
- a.forEach(v=>{const e=document.createElement('button');e.className='c';e.textContent='?';e.onclick=()=>{
-  if(lock||e.dataset.o)return;e.dataset.o=1;e.textContent=v;open.push(e);
-  if(open.length==2){lock=true;const x=open[0],y=open[1];
-   if(x.textContent==y.textContent){done++;open=[];lock=false;if(done==8)m.textContent='Yutdingiz!'}
-   else setTimeout(()=>{x.textContent='?';y.textContent='?';delete x.dataset.o;delete y.dataset.o;open=[];lock=false},700)}};gr.appendChild(e)});
-},
-'Sonni top':function(){
- const n=Math.floor(Math.random()*100)+1;let k=0;
- G(`<p>1 dan 100 gacha son o'yladim</p><input id="ii" type="number" style="font-size:20px;width:90px"> <button id="bb">Tekshir</button><p id="m"></p>`);
- document.getElementById('bb').onclick=()=>{const v=+document.getElementById('ii').value;k++;
-  document.getElementById('m').textContent=v==n?'Topdingiz! '+k+' urinishda':(v<n?'Kattaroq':'Kichikroq')};
-},
-'Nishon':function(){
- let s=0,t=20;
- G(`<p id="m">Ball: 0 | Vaqt: 20</p><div id="f" style="position:relative;height:300px;background:#232a52;border-radius:10px;margin:auto;max-width:360px"></div>`);
- const f=document.getElementById('f'),m=document.getElementById('m');
- const d=document.createElement('button');d.textContent='🎯';d.style.cssText='position:absolute;font-size:28px;padding:6px';f.appendChild(d);
- function mv(){d.style.left=Math.random()*80+'%';d.style.top=Math.random()*80+'%'}
- function upd(){m.textContent='Ball: '+s+' | Vaqt: '+t}
- mv();d.onclick=()=>{s++;mv();upd()};
- window.iv=setInterval(()=>{t--;upd();if(t<=0){clearInterval(window.iv);d.remove();m.textContent='Tugadi! Ball: '+s}},1000);
-},
-'Ilon':function(){
- G(`<p id="m">Ball: 0</p><canvas id="c" width="300" height="300"></canvas><br><button onclick="d=[0,-1]">⬆️</button><br><button onclick="d=[-1,0]">⬅️</button><button onclick="d=[1,0]">➡️</button><br><button onclick="d=[0,1]">⬇️</button>`);
- const x=document.getElementById('c').getContext('2d');let s=[[7,7]],f=[3,3],sc=0;window.d=[1,0];
- window.iv=setInterval(()=>{const h=[s[0][0]+d[0],s[0][1]+d[1]];
-  if(h[0]<0||h[1]<0||h[0]>14||h[1]>14||s.some(p=>p[0]==h[0]&&p[1]==h[1])){clearInterval(window.iv);document.getElementById('m').textContent='Tugadi! Ball: '+sc;return}
-  s.unshift(h);
-  if(h[0]==f[0]&&h[1]==f[1]){sc++;f=[Math.floor(Math.random()*15),Math.floor(Math.random()*15)];document.getElementById('m').textContent='Ball: '+sc}else s.pop();
-  x.fillStyle='#000';x.fillRect(0,0,300,300);x.fillStyle='red';x.fillRect(f[0]*20,f[1]*20,18,18);x.fillStyle='lime';s.forEach(p=>x.fillRect(p[0]*20,p[1]*20,18,18))},200);
-},
-'Musiqa':function(){
- G(`<p>Pianino</p><div id="p"></div>`);
- const ac=new (window.AudioContext||window.webkitAudioContext)();
- [['Do',261.6],['Re',293.7],['Mi',329.6],['Fa',349.2],['Sol',392],['La',440],['Si',493.9],['Do',523.3]].forEach(a=>{
-  const e=document.createElement('button');e.textContent=a[0];e.style.cssText='background:#fff;color:#000;height:120px;width:42px;font-size:12px;padding:0;margin:2px';
-  e.onclick=()=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=a[1];o.connect(g);g.connect(ac.destination);
-   g.gain.setValueAtTime(.4,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.8);o.start();o.stop(ac.currentTime+.8)};
-  document.getElementById('p').appendChild(e)});
-}
-};
-const mn=document.getElementById('menu');
-Object.keys(games).forEach(k=>{const e=document.createElement('button');e.textContent=k;
- e.onclick=()=>{clearInterval(window.iv);games[k]()};mn.appendChild(e)});
-</script></body></html>
+(function(){
+'use strict';
+var T=window.Telegram&&window.Telegram.WebApp;
+try{if(T){T.ready();T.expand();T.setHeaderColor('#0a1030');T.setBackgroundColor('#0a1030')}}catch(e){}
+function $(i){return document.getElementById(i)}
+function R(n){return Math.floor(Math.random()*n)}
+function pick(a){return a[R(a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=R(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+function range(n){var a=[];for(var i=0;i<n;i++)a.push(i);return a}
+function dstr(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function today(){return dstr(new Date())}
+function fmt(n){return Math.floor(n).toLocaleString('en').replace(/,/g,' ')}
+var S={d:0,xp:0,streak:0,last:'',best:{},played:0,gift:'',spin:'',ny:0,mis:{day:'',p:0,rec:0,kinds:{},c:[0,0,0]},snd:1,voi:1};
+function load(){try{var j=JSON.parse(localStorage.getItem('ny27')||'null');if(j)for(var k in j)S[k]=j[k]}catch(e){}}
+var ct=null;
+function save(){var s=JSON.stringify(S);try{localStorage.setItem('ny27',s)}catch(e){}clearTimeout(ct);ct=setTimeout(function(){try{T.CloudStorage.setItem('ny27',s)}catch(e){}},1200)}
+function cloudLoad(){try{T.CloudStorage.getItem('ny27',function(err,v){if(err||!v)return;try{var j=JSON.parse(v);if(j.xp>S.xp){for(var k in j)S[k]=j[k];save();refresh()}}catch(e){}})}catch(e){}}
+function daily(){var t=today();if(S.last!=t){var y=dstr(new Date(Date.now()-864e5));S.streak=(S.last==y)?S.streak+1:1;S.last=t;save()}}
+function mis(){var t=today();if(S.mis.day!=t)S.mis={day:t,p:0,rec:0,kinds:{},c:[0,0,0]};return S.mis}
+function mult(){var n=Date.now();return(n>=Date.parse('2026-12-25T00:00:00+05:00')&&n<Date.parse('2027-01-08T00:00:00+05:00'))?2:1}
+var TITLES=['Yangi','Havaskor','Tajribali','Usta','Ekspert','Chempion','Afsona'];
+function lvl(){return Math.floor(Math.sqrt(S.xp/60))+1}
+function ttl(l){return TITLES[Math.min(TITLES.length-1,Math.floor((l-1)/3))]}
+function add(n){S.d+=n;S.xp+=n;save();refresh()}
+var AC=null;
+function beep(f,d,ty,v){if(!S.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type=ty||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||0.06,AC.currentTime);g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
