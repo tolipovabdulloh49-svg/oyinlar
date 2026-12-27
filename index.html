@@ -1,6 +1,78 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Oyinlar</title></head>
-<body style="font-family:sans-serif;text-align:center;background:#102a43;color:#fff">
-<h1>Oyinlar 2027</h1>
-<p>Sinov sahifasi ishladi!</p>
-</body></html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Oyinlar 2027</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#10142a;color:#fff;text-align:center}
+h1{margin:12px}
+button{font-size:18px;padding:10px 14px;margin:4px;border:0;border-radius:10px;background:#4a6cf7;color:#fff}
+#menu{display:flex;flex-wrap:wrap;justify-content:center}
+#box{padding:10px}
+.g{display:grid;gap:6px;justify-content:center}
+.c{width:70px;height:70px;font-size:30px;background:#232a52;color:#fff;border:0;border-radius:10px;padding:0;margin:0}
+canvas{background:#000;border-radius:10px;max-width:100%}
+</style></head><body>
+<h1>Oyinlar 2027</h1><div id="menu"></div><div id="box"></div>
+<script>
+const box=document.getElementById('box');
+function G(h){box.innerHTML=h}
+const games={
+'Krestik-nolik':function(){
+ let b=Array(9).fill(''),t='X',over=false;
+ G(`<p id="m">Navbat: X</p><div class="g" id="gr" style="grid-template-columns:repeat(3,70px)"></div><button onclick="games['Krestik-nolik']()">Qayta</button>`);
+ const gr=document.getElementById('gr'),m=document.getElementById('m');
+ b.forEach((_,i)=>{const e=document.createElement('button');e.className='c';e.onclick=()=>{
+  if(b[i]||over)return;b[i]=t;e.textContent=t;
+  const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  if(L.some(l=>l.every(k=>b[k]==t))){m.textContent=t+' yutdi!';over=true}
+  else if(b.every(x=>x)){m.textContent='Durang';over=true}
+  else{t=t=='X'?'O':'X';m.textContent='Navbat: '+t}};gr.appendChild(e)});
+},
+'Xotira':function(){
+ const em=['🐶','🐱','🐸','🦁','🐼','🐵','🐰','🦊'];
+ let a=[...em,...em].sort(()=>Math.random()-.5),open=[],done=0,lock=false;
+ G(`<p id="m">Juftlarni toping</p><div class="g" id="gr" style="grid-template-columns:repeat(4,70px)"></div>`);
+ const gr=document.getElementById('gr'),m=document.getElementById('m');
+ a.forEach(v=>{const e=document.createElement('button');e.className='c';e.textContent='?';e.onclick=()=>{
+  if(lock||e.dataset.o)return;e.dataset.o=1;e.textContent=v;open.push(e);
+  if(open.length==2){lock=true;const x=open[0],y=open[1];
+   if(x.textContent==y.textContent){done++;open=[];lock=false;if(done==8)m.textContent='Yutdingiz!'}
+   else setTimeout(()=>{x.textContent='?';y.textContent='?';delete x.dataset.o;delete y.dataset.o;open=[];lock=false},700)}};gr.appendChild(e)});
+},
+'Sonni top':function(){
+ const n=Math.floor(Math.random()*100)+1;let k=0;
+ G(`<p>1 dan 100 gacha son o'yladim</p><input id="ii" type="number" style="font-size:20px;width:90px"> <button id="bb">Tekshir</button><p id="m"></p>`);
+ document.getElementById('bb').onclick=()=>{const v=+document.getElementById('ii').value;k++;
+  document.getElementById('m').textContent=v==n?'Topdingiz! '+k+' urinishda':(v<n?'Kattaroq':'Kichikroq')};
+},
+'Nishon':function(){
+ let s=0,t=20;
+ G(`<p id="m">Ball: 0 | Vaqt: 20</p><div id="f" style="position:relative;height:300px;background:#232a52;border-radius:10px;margin:auto;max-width:360px"></div>`);
+ const f=document.getElementById('f'),m=document.getElementById('m');
+ const d=document.createElement('button');d.textContent='🎯';d.style.cssText='position:absolute;font-size:28px;padding:6px';f.appendChild(d);
+ function mv(){d.style.left=Math.random()*80+'%';d.style.top=Math.random()*80+'%'}
+ function upd(){m.textContent='Ball: '+s+' | Vaqt: '+t}
+ mv();d.onclick=()=>{s++;mv();upd()};
+ window.iv=setInterval(()=>{t--;upd();if(t<=0){clearInterval(window.iv);d.remove();m.textContent='Tugadi! Ball: '+s}},1000);
+},
+'Ilon':function(){
+ G(`<p id="m">Ball: 0</p><canvas id="c" width="300" height="300"></canvas><br><button onclick="d=[0,-1]">⬆️</button><br><button onclick="d=[-1,0]">⬅️</button><button onclick="d=[1,0]">➡️</button><br><button onclick="d=[0,1]">⬇️</button>`);
+ const x=document.getElementById('c').getContext('2d');let s=[[7,7]],f=[3,3],sc=0;window.d=[1,0];
+ window.iv=setInterval(()=>{const h=[s[0][0]+d[0],s[0][1]+d[1]];
+  if(h[0]<0||h[1]<0||h[0]>14||h[1]>14||s.some(p=>p[0]==h[0]&&p[1]==h[1])){clearInterval(window.iv);document.getElementById('m').textContent='Tugadi! Ball: '+sc;return}
+  s.unshift(h);
+  if(h[0]==f[0]&&h[1]==f[1]){sc++;f=[Math.floor(Math.random()*15),Math.floor(Math.random()*15)];document.getElementById('m').textContent='Ball: '+sc}else s.pop();
+  x.fillStyle='#000';x.fillRect(0,0,300,300);x.fillStyle='red';x.fillRect(f[0]*20,f[1]*20,18,18);x.fillStyle='lime';s.forEach(p=>x.fillRect(p[0]*20,p[1]*20,18,18))},200);
+},
+'Musiqa':function(){
+ G(`<p>Pianino</p><div id="p"></div>`);
+ const ac=new (window.AudioContext||window.webkitAudioContext)();
+ [['Do',261.6],['Re',293.7],['Mi',329.6],['Fa',349.2],['Sol',392],['La',440],['Si',493.9],['Do',523.3]].forEach(a=>{
+  const e=document.createElement('button');e.textContent=a[0];e.style.cssText='background:#fff;color:#000;height:120px;width:42px;font-size:12px;padding:0;margin:2px';
+  e.onclick=()=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=a[1];o.connect(g);g.connect(ac.destination);
+   g.gain.setValueAtTime(.4,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.8);o.start();o.stop(ac.currentTime+.8)};
+  document.getElementById('p').appendChild(e)});
+}
+};
+const mn=document.getElementById('menu');
+Object.keys(games).forEach(k=>{const e=document.createElement('button');e.textContent=k;
+ e.onclick=()=>{clearInterval(window.iv);games[k]()};mn.appendChild(e)});
+</script></body></html>
