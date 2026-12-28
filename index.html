@@ -1,137 +1,275 @@
+
 <!DOCTYPE html>
-<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>Yangi yil o'yinlari 2027</title>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OYINXON — Digital Universe</title>
 <style>
+:root{--bg:#080b0a;--panel:#111815;--green:#19d58a;--text:#f2f7f4;--muted:#899790}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;color:#fff;font-family:sans-serif;background:#0a1030;overflow:hidden}
-button{font-family:inherit;color:#fff}
-#app{height:100%;display:flex;flex-direction:column}
-header{display:flex;align-items:center;gap:10px;padding:10px 12px}
-.pill{background:#ffb703;color:#2b1a00;font-weight:800;border-radius:20px;padding:8px 14px}
-.lv{flex:1;font-size:12px}
-.bar{height:7px;background:#ffffff26;border-radius:5px;margin-top:4px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:#6ee7ff}
-main{flex:1;overflow-y:auto;padding:0 12px 12px}
-.view{display:none}.view.on{display:block}
-nav{display:flex;background:#060919}
-nav button{flex:1;border:0;background:none;padding:9px 0 11px;font-size:11px;opacity:.6}
-nav button b{display:block;font-size:22px;font-weight:400}
-nav button.on{opacity:1;color:#ffd86b}
-.card{background:#ffffff14;border:1px solid #ffffff1f;border-radius:18px;padding:14px;margin:10px 0;text-align:center}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.gc{border:1px solid #ffffff1f;background:#ffffff14;border-radius:16px;padding:12px 6px;font-size:14px}
-.gc span{display:block;font-size:34px}
-.btn{border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:700;background:#4f6df5;width:100%;max-width:340px;margin-top:6px}
-#game{position:fixed;inset:0;background:#0a1030;display:none;flex-direction:column;z-index:5}
-.gbar{display:flex;align-items:center;gap:10px;padding:10px 12px}
-#gt{flex:1;font-weight:700}
-#gs{background:#ffd86b;color:#2b1a00;font-weight:800;border-radius:12px;padding:6px 14px}
-#gx{border:0;background:#ffffff1f;border-radius:12px;width:38px;height:38px;font-size:18px}
-#stage{flex:1;padding:6px 12px;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:10px}
-.grid{display:grid;gap:8px;width:100%;max-width:340px}
-.cell{aspect-ratio:1;font-size:30px;border-radius:12px;border:1px solid #ffffff1f;background:#1d2a5e;padding:0}
-.opt{padding:15px;font-size:20px;border-radius:14px;border:1px solid #ffffff26;background:#1d2a5e;font-weight:700}
-canvas{width:100%;max-width:340px;background:#0c1538;border-radius:16px}
-.q{font-size:34px;font-weight:800;text-align:center}
-#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#ffd86b;color:#2b1a00;font-weight:700;padding:10px 16px;border-radius:14px;z-index:30;display:none}
-.key{background:#fff;color:#000;border:0;border-radius:8px;height:150px;width:11%;margin:1px;font-size:12px;padding:0}
-</style></head><body>
-<div id="app">
-<header><div class="pill" id="dia">💎 0</div><div class="lv"><div id="lvt">Daraja 1</div><div class="bar"><i id="xpb"></i></div></div></header>
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{height:65px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid #202b25;background:#0b100d;position:sticky;top:0;z-index:5}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px;color:var(--green)}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:#1a2b22;color:white;font-weight:600}
+button:hover{background:#24543b}
+.green{background:var(--green);color:#07130c}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+aside{width:210px;padding:20px 12px;border-right:1px solid #202b25;background:#0b100d}
+.nav{display:block;width:100%;text-align:left;margin:5px 0;background:transparent;color:#b6c4bc}
+.nav.active{background:#173326;color:var(--green)}
+main{flex:1;padding:25px;max-width:1200px;margin:auto;width:100%}
+h1{font-size:28px;margin:5px 0 8px}
+h2{font-size:20px}
+p{color:var(--muted);line-height:1.5}
+.hero{background:linear-gradient(120deg,#123d2a,#10251b 60%,#121b16);padding:28px;border-radius:18px;margin-bottom:20px;border:1px solid #23583d}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.card{background:var(--panel);padding:18px;border-radius:15px;border:1px solid #202e26}
+.card h3{margin:5px 0 8px}
+.icon{font-size:25px;margin-bottom:12px}
+.small{font-size:12px;color:var(--muted)}
+input,textarea,select{width:100%;padding:13px;margin:8px 0;background:#0b120e;color:white;border:1px solid #304237;border-radius:10px}
+.video{background:#050807;border-radius:14px;overflow:hidden;margin-bottom:14px}
+.video video{width:100%;max-height:380px;display:block;background:#050807}
+.video-info{padding:14px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{font-size:12px;padding:9px}
+.page{display:none}
+.page.active{display:block}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modalbox{background:#111b15;border:1px solid #31533e;border-radius:16px;padding:22px;width:min(450px,100%)}
+.close{float:right;background:#29362e}
+footer{text-align:center;color:#66756c;padding:25px}
+@media(max-width:700px){
+ aside{width:65px;padding:12px 5px}
+ .nav{font-size:0;text-align:center;padding:14px 2px}
+ .nav::first-letter{font-size:18px}
+ main{padding:15px}
+ header{padding:0 12px}
+ .hero{padding:20px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">OYINXON</div>
+ <div>
+  <button onclick="openModal('profile')">👤 Profil</button>
+  <button class="green" onclick="openModal('upload')">＋ Video</button>
+ </div>
+</header>
+
+<div class="layout">
+<aside>
+ <button class="nav active" onclick="showPage('home',this)">🏠 Bosh sahifa</button>
+ <button class="nav" onclick="showPage('social',this)">🎬 Social</button>
+ <button class="nav" onclick="showPage('world',this)">🌍 Dunyo</button>
+ <button class="nav" onclick="showPage('smart',this)">⚡ Smart Center</button>
+ <button class="nav" onclick="showPage('learn',this)">📚 Bilim</button>
+ <button class="nav" onclick="showPage('profilepage',this)">👤 Profilim</button>
+ <button class="nav" onclick="openModal('settings')">⚙️ Sozlamalar</button>
+</aside>
+
 <main>
-<section id="v0" class="view on">
-<div class="card"><div>🎆 2027 yilgacha qoldi</div><div class="q" style="font-size:20px;margin-top:6px" id="cd">--</div></div>
-<div class="grid2" id="games"></div>
+<section id="home" class="page active">
+ <div class="hero">
+  <div class="small">OYINXON DIGITAL UNIVERSE</div>
+  <h1>Raqamli dunyongizga xush kelibsiz.</h1>
+  <p>Yangiliklar, videolar, foydali vositalar va bilim — bitta platformada.</p>
+  <button class="green" onclick="showPage('social')">Videolarni ko‘rish →</button>
+ </div>
+ <h2>Asosiy xizmatlar</h2>
+ <div class="grid">
+  <div class="card"><div class="icon">🌤️</div><h3>Ob-havo</h3><p>Shahringiz ob-havosini ko‘rish xizmati.</p><button onclick="showPage('world')">Ochish</button></div>
+  <div class="card"><div class="icon">💱</div><h3>Valyuta</h3><p>Valyuta kurslari bo‘limi.</p><button onclick="showPage('world')">Ochish</button></div>
+  <div class="card"><div class="icon">🎬</div><h3>Video Social</h3><p>Videolarni tomosha qiling va ulashing.</p><button onclick="showPage('social')">Kirish</button></div>
+  <div class="card"><div class="icon">🧠</div><h3>Smart Center</h3><p>Hisoblash va foydali vositalar.</p><button onclick="showPage('smart')">Ochish</button></div>
+ </div>
 </section>
-<section id="v1" class="view">
-<div class="card"><h3>🎁 Kunlik sovg'a</h3><p>Har kuni 50 💎</p><button class="btn" id="gb">Olish</button></div>
-<div class="card"><h3>🎡 Omad g'ildiragi</h3><p>Kuniga bir marta aylantiring</p><button class="btn" id="sb">Aylantirish</button></div>
+
+<section id="social" class="page">
+ <h1>OYINXON Social</h1>
+ <p>Videolarni tomosha qiling, layk bosing va ulashing.</p>
+ <input id="search" placeholder="🔎 Videolarni qidirish..." oninput="searchVideos()">
+ <div id="feed">
+  <div class="video" data-title="O‘zbekiston manzaralari">
+   <video controls playsinline poster="" src=""></video>
+   <div class="video-info">
+    <b>O‘zbekiston manzaralari</b><p>OYINXON jamoasi</p>
+    <div class="actions">
+     <button onclick="like(this)">♡ <span>0</span></button>
+     <button onclick="comment()">💬 Izoh</button>
+     <button onclick="share()">↗ Ulashish</button>
+     <button onclick="save(this)">🔖 Saqlash</button>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="card">
+  <h3>O‘z videongizni joylang</h3>
+  <p>Telefoningizdan video tanlang. U hozircha faqat ushbu brauzerda ko‘rinadi.</p>
+  <input type="file" id="videoFile" accept="video/*">
+  <button class="green" onclick="uploadVideo()">Videoni qo‘shish</button>
+ </div>
 </section>
-<section id="v2" class="view">
-<div class="card"><h3>🎹 Pianino</h3><div id="pn"></div></div>
+
+<section id="world" class="page">
+ <h1>Dunyo markazi</h1>
+ <p>Foydali kundalik ma’lumotlar.</p>
+ <div class="grid">
+  <div class="card"><div class="icon">🌤️</div><h3>Ob-havo</h3><p>Shaharni tanlang:</p>
+   <select id="city"><option>Farg‘ona</option><option>Toshkent</option><option>Qo‘qon</option><option>Andijon</option><option>Namangan</option></select>
+   <button onclick="alert('Ob-havo API hali ulanmagan. Keyingi bosqichda jonli ma’lumot ulaymiz.')">Ma’lumotni tekshirish</button>
+  </div>
+  <div class="card"><div class="icon">💱</div><h3>Valyuta kurslari</h3><p>USD, EUR va boshqa valyutalar.</p><button onclick="alert('Jonli valyuta kurslari uchun API ulash kerak.')">Kurslarni ko‘rish</button></div>
+  <div class="card"><div class="icon">🕌</div><h3>Namoz vaqtlari</h3><p>Hududingiz bo‘yicha namoz vaqtlari.</p><button onclick="alert('Namoz vaqtlari manbasi hali ulanmagan.')">Vaqtlarni ko‘rish</button></div>
+  <div class="card"><div class="icon">📰</div><h3>Yangiliklar</h3><p>Yangiliklar bo‘limi.</p><button onclick="alert('Yangiliklar xizmati keyingi bosqichda ulanadi.')">Yangiliklar</button></div>
+ </div>
 </section>
+
+<section id="smart" class="page">
+ <h1>Smart Center</h1>
+ <p>Kundalik ishlaringiz uchun aqlli vositalar.</p>
+ <div class="grid">
+  <div class="card"><div class="icon">🧮</div><h3>Kalkulyator</h3>
+   <input id="calcInput" placeholder="Masalan: 25*4+10">
+   <button class="green" onclick="calculate()">Hisoblash</button>
+   <p id="calcResult">Natija shu yerda chiqadi.</p>
+  </div>
+  <div class="card"><div class="icon">🔗</div><h3>Havola ochish</h3>
+   <input id="urlInput" placeholder="https://example.com">
+   <button onclick="openUrl()">Saytga o‘tish</button>
+  </div>
+  <div class="card"><div class="icon">📝</div><h3>Matn saqlash</h3>
+   <textarea id="notes" placeholder="Eslatmalaringizni yozing..."></textarea>
+   <button onclick="saveNotes()">Saqlash</button>
+   <p id="noteStatus"></p>
+  </div>
+ </div>
+</section>
+
+<section id="learn" class="page">
+ <h1>Bilim markazi</h1>
+ <p>O‘rganish va rivojlanish uchun bo‘limlar.</p>
+ <div class="grid">
+  <div class="card"><div class="icon">⚖️</div><h3>Huquq</h3><p>Huquqiy bilimlar va o‘quv materiallari.</p><button onclick="alert('Huquq bo‘limi tayyorlanmoqda.')">Kirish</button></div>
+  <div class="card"><div class="icon">🇬🇧</div><h3>Ingliz tili</h3><p>Til o‘rganish materiallari.</p><button onclick="alert('Ingliz tili bo‘limi tayyorlanmoqda.')">Kirish</button></div>
+  <div class="card"><div class="icon">💻</div><h3>Dasturlash</h3><p>IT va dasturlash asoslari.</p><button onclick="alert('Dasturlash bo‘limi tayyorlanmoqda.')">Kirish</button></div>
+  <div class="card"><div class="icon">📖</div><h3>Tarix</h3><p>Tarixiy bilimlar.</p><button onclick="alert('Tarix bo‘limi tayyorlanmoqda.')">Kirish</button></div>
+ </div>
+</section>
+
+<section id="profilepage" class="page">
+ <h1>Profilim</h1>
+ <div class="card">
+  <div class="icon">👤</div>
+  <h2 id="profileName">OYINXON foydalanuvchisi</h2>
+  <p>Bu hozircha brauzerdagi mahalliy profil.</p>
+  <button onclick="openModal('profile')">Profilni tahrirlash</button>
+ </div>
+ <h2>Saqlangan videolar</h2>
+ <div id="savedList" class="card">Hozircha saqlangan video yo‘q.</div>
+</section>
+
+<footer>OYINXON © 2026 — Digital Universe</footer>
 </main>
-<nav>
-<button class="on"><b>🎮</b>O'yinlar</button>
-<button><b>🎁</b>Sovg'alar</button>
-<button><b>🎵</b>Musiqa</button>
-</nav>
 </div>
-<div id="game"><div class="gbar"><button id="gx">✕</button><div id="gt"></div><div id="gs">0</div></div><div id="stage"></div></div>
-<div id="toast"></div>
+
+<div class="modal" id="modal">
+ <div class="modalbox">
+  <button class="close" onclick="closeModal()">✕</button>
+  <div id="modalContent"></div>
+ </div>
+</div>
+
 <script>
-(function(){
-var S={d:0,xp:0,gift:"",spin:""};
-try{var j=JSON.parse(localStorage.getItem("ny27")||"null");if(j)for(var k in j)S[k]=j[k]}catch(e){}
-function $(i){return document.getElementById(i)}
-function R(n){return Math.floor(Math.random()*n)}
-function save(){try{localStorage.setItem("ny27",JSON.stringify(S))}catch(e){}}
-function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
-function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},2200)}
-function mk(p,t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;p.appendChild(e);return e}
-function refresh(){var l=Math.floor(Math.sqrt(S.xp/60))+1,a=(l-1)*(l-1)*60,b=l*l*60;$("dia").textContent="💎 "+S.d;$("lvt").textContent="Daraja "+l;$("xpb").style.width=((S.xp-a)/(b-a)*100)+"%"}
-function add(n){S.d+=n;S.xp+=n;save();refresh()}
-function tick(){var s=Math.max(0,Math.floor((new Date("2027-01-01T00:00:00+05:00")-Date.now())/1000));$("cd").textContent=Math.floor(s/86400)+" kun "+Math.floor(s%86400/3600)+" soat "+Math.floor(s%3600/60)+" daqiqa "+(s%60)+" soniya"}
-setInterval(tick,1000);tick();refresh();
-var nb=document.querySelectorAll("nav button");
-nb.forEach(function(b,n){b.onclick=function(){nb.forEach(function(x,i){x.className=i==n?"on":"";$("v"+i).className="view"+(i==n?" on":"")})}});
-var cur={iv:0,score:0};
-function sc(n){cur.score+=n;$("gs").textContent=cur.score}
-function ttt(st){var b=Array(9).fill(""),over=false,m=mk(st,"div","q","Sizning navbat: X"),cs=[];m.style.fontSize="20px";
-var gr=mk(st,"div","grid");gr.style.gridTemplateColumns="repeat(3,1fr)";
-var L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-function w(p){return L.some(function(l){return l.every(function(k){return b[k]==p})})}
-function end(t,p){over=true;m.textContent=t;sc(p);var r=mk(st,"button","btn","Qayta");r.onclick=function(){st.innerHTML="";ttt(st)}}
-for(let i=0;i<9;i++){let e=mk(gr,"button","cell");cs.push(e);e.onclick=function(){if(b[i]||over)return;b[i]="X";e.textContent="X";
-if(w("X"))return end("Siz yutdingiz!",10);
-var em=[];b.forEach(function(v,q){if(!v)em.push(q)});
-if(!em.length)return end("Durang",3);
-var c=em[R(em.length)];b[c]="O";cs[c].textContent="O";
-if(w("O"))return end("Kompyuter yutdi",0);
-if(b.every(Boolean))return end("Durang",3)}}}
-function mem(st){var em=["🐶","🐱","🐸","🦁","🐼","🐵","🐰","🦊"],a=em.concat(em).sort(function(){return Math.random()-.5}),op=[],done=0,lock=false,m=mk(st,"div","q","Juftlarni toping");m.style.fontSize="20px";
-var gr=mk(st,"div","grid");gr.style.gridTemplateColumns="repeat(4,1fr)";
-a.forEach(function(v){var e=mk(gr,"button","cell","?");e.onclick=function(){if(lock||e.dataset.o)return;e.dataset.o=1;e.textContent=v;op.push(e);
-if(op.length==2){var x=op[0],y=op[1];
-if(x.textContent==y.textContent){done++;op=[];sc(2);if(done==8){m.textContent="Yutdingiz!";sc(10)}}
-else{lock=true;setTimeout(function(){x.textContent="?";y.textContent="?";delete x.dataset.o;delete y.dataset.o;op=[];lock=false},700)}}}})}
-function gs(st){var n=R(100)+1,k=0,m=mk(st,"div","q","1 dan 100 gacha son o'yladim");m.style.fontSize="20px";
-var i=mk(st,"input");i.type="number";i.style.cssText="font-size:26px;width:140px;text-align:center;padding:10px;border-radius:12px";
-var b=mk(st,"button","btn","Tekshir");
-b.onclick=function(){var v=+i.value;if(!v)return;k++;
-if(v==n){m.textContent="Topdingiz! "+k+" urinishda";sc(Math.max(1,12-k));b.disabled=true}
-else m.textContent=(v<n?"Kattaroq":"Kichikroq")+" ("+k+")";i.value=""}}
-function tg(st){var t=20,m=mk(st,"div","q","Vaqt: 20");m.style.fontSize="20px";
-var f=mk(st,"div");f.style.cssText="position:relative;width:100%;max-width:340px;height:340px;background:#1d2a5e;border-radius:16px";
-var d=mk(f,"button","","🎯");d.style.cssText="position:absolute;font-size:32px;padding:6px;border:0;background:none";
-function mv(){d.style.left=R(80)+"%";d.style.top=R(80)+"%"}
-mv();d.onclick=function(){sc(1);mv()};
-cur.iv=setInterval(function(){t--;m.textContent="Vaqt: "+t;if(t<=0){clearInterval(cur.iv);d.remove();m.textContent="Tugadi!"}},1000)}
-function sn(st){var cv=mk(st,"canvas");cv.width=300;cv.height=300;var x=cv.getContext("2d"),s=[[7,7]],f=[3,3],d=[1,0];
-var pad=mk(st,"div","grid");pad.style.gridTemplateColumns="repeat(3,1fr)";pad.style.maxWidth="220px";
-function bt(t,v){var e=mk(pad,"button","cell",t);e.style.fontSize="22px";if(v)e.onclick=function(){if(v[0]+d[0]!=0||v[1]+d[1]!=0)d=v};else e.style.visibility="hidden"}
-bt("",0);bt("⬆️",[0,-1]);bt("",0);bt("⬅️",[-1,0]);bt("⬇️",[0,1]);bt("➡️",[1,0]);
-cur.iv=setInterval(function(){var h=[s[0][0]+d[0],s[0][1]+d[1]];
-if(h[0]<0||h[1]<0||h[0]>14||h[1]>14||s.some(function(p){return p[0]==h[0]&&p[1]==h[1]})){clearInterval(cur.iv);x.fillStyle="#fff";x.font="24px sans-serif";x.fillText("Tugadi!",110,150);return}
-s.unshift(h);
-if(h[0]==f[0]&&h[1]==f[1]){sc(1);f=[R(15),R(15)]}else s.pop();
-x.fillStyle="#0c1538";x.fillRect(0,0,300,300);x.fillStyle="#ff4d6d";x.fillRect(f[0]*20,f[1]*20,18,18);
-x.fillStyle="#6ee7a0";s.forEach(function(p){x.fillRect(p[0]*20,p[1]*20,18,18)})},180)}
-function mt(st){var t=30,m=mk(st,"div","q","Vaqt: 30"),q=mk(st,"div","q"),o=mk(st,"div","grid"),ans;m.style.fontSize="20px";o.style.gridTemplateColumns="1fr 1fr";
-function nx(){var a=R(20)+1,b=R(20)+1;ans=a+b;q.textContent=a+" + "+b;o.innerHTML="";var ch=[ans];
-while(ch.length<4){var v=ans+R(11)-5;if(v>0&&ch.indexOf(v)<0)ch.push(v)}
-ch.sort(function(){return Math.random()-.5}).forEach(function(v){var e=mk(o,"button","opt",v);e.onclick=function(){if(t<=0)return;if(v==ans)sc(1);nx()}})}
-nx();
-cur.iv=setInterval(function(){t--;m.textContent="Vaqt: "+t;if(t<=0){clearInterval(cur.iv);o.innerHTML="";q.textContent="Tugadi!"}},1000)}
-var GAMES=[{n:"Krestik-nolik",i:"❌",f:ttt},{n:"Xotira",i:"🧠",f:mem},{n:"Sonni top",i:"🔢",f:gs},{n:"Nishon",i:"🎯",f:tg},{n:"Ilon",i:"🐍",f:sn},{n:"Matematika",i:"➕",f:mt}];
-GAMES.forEach(function(g){var b=mk($("games"),"button","gc");b.innerHTML="<span>"+g.i+"</span>"+g.n;
-b.onclick=function(){cur.score=0;$("gs").textContent=0;$("gt").textContent=g.n;$("stage").innerHTML="";$("game").style.display="flex";g.f($("stage"))}});
-$("gx").onclick=function(){clearInterval(cur.iv);$("game").style.display="none";if(cur.score>0){add(cur.score);toast("+"+cur.score+" 💎")}};
-$("gb").onclick=function(){if(S.gift==today()){toast("Bugun olgansiz");return}S.gift=today();add(50);toast("+50 💎")};
-$("sb").onclick=function(){if(S.spin==today()){toast("Bugun aylantirgansiz");return}S.spin=today();var p=[5,10,20,50,100][R(5)];add(p);toast("Yutuq: +"+p+" 💎")};
-var ac=null;
-[["Do",261.6],["Re",293.7],["Mi",329.6],["Fa",349.2],["Sol",392],["La",440],["Si",493.9],["Do",523.3]].forEach(function(a){
-var e=mk($("pn"),"button","key",a[0]);
-e.onclick=function(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=a[1];o.connect(g);g.connect(ac.destination);
-g.gain.setValueAtTime(.3,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.8);o.start();o.stop(ac.currentTime+.8)}catch(x){}}});
-})();
-</script></body></html>
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+}
+function openModal(type){
+ let content='';
+ if(type==='profile')content='<h2>Profil</h2><input id="nameInput" placeholder="Ismingiz"><button class="green" onclick="setName()">Saqlash</button>';
+ if(type==='settings')content='<h2>Sozlamalar</h2><p>OYINXON sozlamalari</p><button onclick="document.body.style.background=\'#101b25\'">Fon rangini o‘zgartirish</button><button onclick="document.body.style.background=\'#080b0a\'">Asl rangga qaytarish</button>';
+ if(type==='upload')content='<h2>Video qo‘shish</h2><p>Social bo‘limiga o‘ting va telefoningizdan video tanlang.</p><button class="green" onclick="closeModal();showPage(\'social\')">Social bo‘limini ochish</button>';
+ document.getElementById('modalContent').innerHTML=content;
+ document.getElementById('modal').classList.add('show');
+}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function setName(){
+ let name=document.getElementById('nameInput').value.trim();
+ if(!name)return alert('Ismingizni kiriting');
+ localStorage.setItem('oy_name',name);
+ document.getElementById('profileName').textContent=name;
+ closeModal();
+}
+function like(btn){
+ let span=btn.querySelector('span');
+ let liked=btn.dataset.liked==='yes';
+ let count=Number(span.textContent);
+ btn.dataset.liked=liked?'no':'yes';
+ span.textContent=liked?count-1:count+1;
+ btn.firstChild.textContent=liked?'♡ ':'♥ ';
+}
+function comment(){
+ let t=prompt('Izohingizni yozing:');
+ if(t&&t.trim())alert('Izoh ushbu demo versiyada yuborildi: '+t);
+}
+function share(){
+ if(navigator.share)navigator.share({title:'OYINXON',text:'OYINXON platformasini ko‘ring!'});
+ else alert('Havola: '+location.href);
+}
+function save(btn){
+ btn.dataset.saved=btn.dataset.saved==='yes'?'no':'yes';
+ btn.textContent=btn.dataset.saved==='yes'?'✓ Saqlandi':'🔖 Saqlash';
+ let list=document.getElementById('savedList');
+ list.textContent=btn.dataset.saved==='yes'?'Saqlangan video mavjud.':'Hozircha saqlangan video yo‘q.';
+}
+function searchVideos(){
+ let q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('#feed .video').forEach(v=>{
+  v.style.display=v.dataset.title.toLowerCase().includes(q)?'block':'none';
+ });
+}
+function uploadVideo(){
+ let file=document.getElementById('videoFile').files[0];
+ if(!file)return alert('Avval video tanlang');
+ if(!file.type.startsWith('video/'))return alert('Video fayl tanlang');
+ let url=URL.createObjectURL(file);
+ let box=document.createElement('div');
+ box.className='video';
+ box.dataset.title=file.name;
+ box.innerHTML='<video controls playsinline></video><div class="video-info"><b></b><p>Mahalliy video</p><div class="actions"><button onclick="like(this)">♡ <span>0</span></button><button onclick="comment()">💬 Izoh</button><button onclick="share()">↗ Ulashish</button><button onclick="save(this)">🔖 Saqlash</button></div></div>';
+ box.querySelector('video').src=url;
+ box.querySelector('b').textContent=file.name;
+ document.getElementById('feed').prepend(box);
+ alert('Video sahifaga qo‘shildi!');
+}
+function calculate(){
+ let value=document.getElementById('calcInput').value;
+ if(!/^[0-9+\-*/().\s]+$/.test(value))return alert('Faqat matematik ifoda kiriting');
+ try{
+  let result=Function('"use strict";return ('+value+')')();
+  document.getElementById('calcResult').textContent='Natija: '+result;
+ }catch(e){document.getElementById('calcResult').textContent='Ifodani tekshiring';}
+}
+function openUrl(){
+ let url=document.getElementById('urlInput').value.trim();
+ if(!/^https?:\/\//i.test(url))return alert('https:// bilan boshlanuvchi havola kiriting');
+ window.open(url,'_blank','noopener');
+}
+function saveNotes(){
+ localStorage.setItem('oy_notes',document.getElementById('notes').value);
+ document.getElementById('noteStatus').textContent='Eslatma saqlandi ✓';
+}
+window.addEventListener('load',()=>{
+ let name=localStorage.getItem('oy_name');
+ if(name)document.getElementById('profileName').textContent=name;
+ document.getElementById('notes').value=localStorage.getItem('oy_notes')||'';
+});
+</script>
+</body>
+</html>
